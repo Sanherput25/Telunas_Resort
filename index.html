@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Telunas Beach Resort</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <!-- NAVBAR: logo, menu, tombol pesan, dan menu HP -->
+        <header class="wrap nav">
+            <a class="logo" href="#home">Telunas Beach Resort</a>
+            <button class="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+            <nav>
+                <a href="#bungalows">Overwater Bungalows</a>
+                <a href="#activities">Activities</a>
+                <a href="#dining">Dining</a>
+                <a href="#getting-here">Getting Here</a>
+                <a class="btn" href="#booking">Book Your Stay</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- HALAMAN 1: HOME -->
+            <section class="page" id="home">
+                <!-- Hero. GAMBAR: hero.jpg -->
+                <div class="hero" data-img="hero">
+                    <!-- VIDEO latar: nama video nya =Vid.mp4,kalau dh ada video lb nya ganti aja ya,jika filenya sudah ada (gambar diatur di css/style.css) -->
+                    <video src="assets/videos/Vid.mp4" autoplay muted loop playsinline></video>
+                    <p class="kicker">BEACH RESORT NEAR SINGAPORE</p>
+                    <h1>
+                        Simple moments,
+                        <br />
+                        together
+                    </h1>
+                    <p>
+                        Bungalow di atas air, pantai berpasir lembut,
+                        <br />
+                        hanya sekitar 2,5 jam dari Singapura.
+                    </p>
+                </div>
+                <div class="wrap">
+                    <!-- Fitur cek ketersediaan -->
+                    <form class="quick" id="quick">
+                        <label>
+                            CHECK-IN
+                            <input type="date" name="date" />
+                        </label>
+                        <label>
+                            MALAM
+                            <input type="number" name="nights" min="2" max="30" value="2" />
+                        </label>
+                        <label>
+                            TAMU
+                            <input type="number" name="guests" min="1" max="5" value="2" />
+                        </label>
+                        <button class="btn">Cek ketersediaan</button>
+                    </form>
+
+                    <!-- Perkenalan dan fakta singkat -->
+                    <div class="intro">
+                        <div>
+                            <small>BEACH RESORT NEAR SINGAPORE</small>
+                            <h2>
+                                A Soft-Sand Island Stay,
+                                <br />
+                                Close to Singapore
+                            </h2>
+                            <p>
+                                Telunas Beach Resort berada di Kepulauan Riau, sekitar 50 km di selatan Singapura.
+                                Seluruh bungalow dibangun di atas air.
+                            </p>
+                            <a class="btn" href="#bungalows">Explore the rooms</a>
+                            <a class="btn outline" href="#getting-here">Plan the journey</a>
+                        </div>
+                        <div class="facts">
+                            <div>
+                                Location
+                                <h3>50 km south of Singapore</h3>
+                            </div>
+                            <div>
+                                Stay
+                                <h3>18 overwater bungalows</h3>
+                            </div>
+                            <div>
+                                Room choice
+                                <h3>Four room types</h3>
+                            </div>
+                            <div>
+                                Journey
+                                <h3>Around 2.5 hours via Batam</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu kamar (dibuat oleh script.js) -->
+                    <h2>Overwater Bungalows</h2>
+                    <div class="grid" id="home-rooms"></div>
+                    <p class="note">
+                        Harga belum termasuk pajak 10% dan service 9%. Meal plan dan transfer dibayar terpisah. Minimal
+                        menginap 2 malam.
+                    </p>
+
+                    <!-- Banner dining -->
+                    <div class="banner">
+                        <div>
+                            <small>DINING</small>
+                            <h2>
+                                Family-style di aula
+                                <br />
+                                makan atas air
+                            </h2>
+                            <p>
+                                Perpaduan hidangan western dan Asia, seafood segar dari perairan lokal, dan menu
+                                Indonesia favorit.
+                            </p>
+                            <a class="btn light" href="#dining">View Dining</a>
+                        </div>
+                        <div class="art" data-img="dining-home"></div>
+                    </div>
+
+                    <!-- Daftar aktivitas (dibuat oleh script.js) -->
+                    <div class="row">
+                        <div>
+                            <h2>Activities</h2>
+                            <p>Aktivitas terjadwal harian sudah termasuk dalam paket menginap.</p>
+                        </div>
+                        <a href="#activities">View All Activities</a>
+                    </div>
+                    <div class="grid activities"></div>
+
+                    <!-- Getting Here -->
+                    <div class="journey" id="getting-here">
+                        <div class="art" data-img="journey"></div>
+                        <div>
+                            <small>GETTING HERE</small>
+                            <h2>
+                                Two Boat Rides
+                                <br />
+                                From Singapore
+                            </h2>
+                            <ul>
+                                <li>Ferry dari HarbourFront Singapura ke Sekupang, Batam</li>
+                                <li>Tim kami menjemput di pelabuhan</li>
+                                <li>Perahu singkat menuju resort (total sekitar 2,5 jam)</li>
+                            </ul>
+                            <a class="btn" href="mailto:stay@telunasresorts.com?subject=Rencana%20perjalanan">
+                                Plan Your Journey
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HALAMAN 2: OVERWATER BUNGALOWS + filter tamu -->
+            <section class="page wrap" id="bungalows">
+                <p class="crumb">
+                    <a href="#home">Home</a>
+                    / Overwater Bungalows
+                </p>
+                <h1>Overwater Bungalows</h1>
+                <p>18 bungalow di atas air, terinspirasi rumah Melayu sekitar. Pilih berdasarkan jumlah tamu.</p>
+                <div class="chips" id="room-filter">
+                    <button class="active" data-f="0">Semua</button>
+                    <button data-f="5">Hingga 5 tamu</button>
+                    <button data-f="12">Hingga 12 tamu</button>
+                </div>
+                <div id="room-list"></div>
+                <div class="info">
+                    <b>Tentang harga ini.</b>
+                    <p>
+                        Tarif bervariasi per tanggal. Meal plan wajib dan transfer dibayar terpisah. Harga belum
+                        termasuk pajak pemerintah 10% dan service 9%. Minimal menginap 2 malam.
+                    </p>
+                </div>
+            </section>
+
+            <!-- HALAMAN 3: ACTIVITIES + filter kategori -->
+            <section class="page wrap" id="activities">
+                <p class="crumb">
+                    <a href="#home">Home</a>
+                    / Activities
+                </p>
+                <h1>Activities</h1>
+                <p>
+                    Dari shrimping dan deck jumping sampai village tour dan waterfall hike.
+                    <br />
+                    Aktivitas terjadwal harian sudah termasuk dalam menginap.
+                </p>
+                <div class="chips" id="act-filter"></div>
+                <div class="grid activities"></div>
+                <div class="banner reverse">
+                    <div class="art solid" data-img="pottery-studio"></div>
+                    <div class="gradient">
+                        <small>CREATIVE</small>
+                        <h2>Pottery Studio</h2>
+                        <p>
+                            Studio tembikar di tengah hutan untuk semua usia: wheel throwing, hand building, dan
+                            ecoprint tiling bersama potter residen. Setiap sesi menghasilkan suvenir unik.
+                        </p>
+                        <a class="btn light" href="#booking">Book Your Stay</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HALAMAN 4: BOOK YOUR STAY (form dan ringkasan harga) -->
+            <section class="page wrap" id="booking">
+                <h1>Book Your Stay</h1>
+                <p>
+                    Tentukan pilihan bungalow dan lengkapi detail menginap Anda untuk menikmati pengalaman liburan yang
+                    tak terlupakan di Telunas Beach Resort.
+                </p>
+                <div class="booking">
+                    <form id="book">
+                        <fieldset>
+                            <legend>Tipe kamar</legend>
+                            <div class="chips" id="room-pick"></div>
+                        </fieldset>
+                        <div class="two">
+                            <label>
+                                Tanggal check-in
+                                <input type="date" name="date" required />
+                            </label>
+                            <label>
+                                Nama lengkap
+                                <input name="name" placeholder="Masukkan nama" pattern=".*\S.*" required />
+                            </label>
+                            <div>
+                                Jumlah malam (min. 2)
+                                <div class="step" data-k="nights">
+                                    <button type="button" data-d="-1" aria-label="Kurangi malam">−</button>
+                                    <output></output>
+                                    <button type="button" data-d="1" aria-label="Tambah malam">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                Jumlah tamu (maks. 5)
+                                <div class="step" data-k="guests">
+                                    <button type="button" data-d="-1" aria-label="Kurangi tamu">−</button>
+                                    <output></output>
+                                    <button type="button" data-d="1" aria-label="Tambah tamu">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <label>
+                            Email
+                            <input type="email" name="email" placeholder="nama@email.com" required />
+                        </label>
+                        <button class="btn">Kirim permintaan</button>
+                    </form>
+                    <aside aria-live="polite" id="summary"></aside>
+                </div>
+            </section>
+
+            <!-- HALAMAN 5: DINING -->
+            <section class="page wrap" id="dining">
+                <p class="crumb">
+                    <a href="#home">Home</a>
+                    / Dining
+                </p>
+                <h1>Dining</h1>
+                <p>Nikmati hidangan lezat dan momen kebersamaan di aula makan atas air.</p>
+                <div class="banner">
+                    <div>
+                        <small>DINING EXPERIENCE</small>
+                        <h2>
+                            Family-style di aula
+                            <br />
+                            makan atas air
+                        </h2>
+                        <p>
+                            Nikmati perpaduan hidangan western dan Asia, seafood segar dari perairan lokal, serta menu
+                            Indonesia favorit dalam suasana makan yang hangat dan menyenangkan.
+                        </p>
+                        <a class="btn light" href="#booking">Book Your Stay</a>
+                    </div>
+                    <div class="art dim" data-img="dining"></div>
+                </div>
+                <h2>Our Culinary Experience</h2>
+                <p>Beragam cita rasa untuk melengkapi pengalaman menginap Anda.</p>
+                <div class="grid">
+                    <article class="card">
+                        <div class="art" data-img="western-asian"></div>
+                        <div>
+                            <h3>Western &amp; Asian</h3>
+                            <p>Nikmati perpaduan hidangan western dan Asia dengan beragam cita rasa.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="art" data-img="seafood"></div>
+                        <div>
+                            <h3>Fresh Seafood</h3>
+                            <p>Nikmati hidangan laut segar yang berasal dari perairan lokal.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="art" data-img="indonesian"></div>
+                        <div>
+                            <h3>Indonesian Favorites</h3>
+                            <p>Jelajahi kelezatan hidangan khas Indonesia yang melengkapi pengalaman bersantap Anda.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- HALAMAN 6: SUCCESS -->
+            <section class="page success" id="success">
+                <div>
+                    <span>✓</span>
+                    <h1>Permintaan terkirim</h1>
+                    <p>Terima kasih telah mengisi detail menginap.</p>
+                    <a class="btn" href="#home">Kembali ke Home</a>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER: newsletter, tautan, kontak -->
+        <footer id="contact">
+            <div class="wrap">
+                <div>
+                    <a class="logo" href="#home">Telunas Beach Resort</a>
+                    <p>Stay Connected: dapatkan penawaran eksklusif.</p>
+                    <form id="news">
+                        <input type="email" placeholder="Email" aria-label="Email" required />
+                        <button class="btn light">Submit</button>
+                    </form>
+                    <p id="news-msg" role="status"></p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="#bungalows">Overwater Bungalows</a>
+                    <a href="#activities">Activities</a>
+                    <a href="#dining">Dining</a>
+                    <a href="#home">Telunas Impact</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="#getting-here">Getting Here</a>
+                    <a href="#contact">Contact</a>
+                    <a href="mailto:stay@telunasresorts.com">stay@telunasresorts.com</a>
+                    <a href="tel:+628117710951">+62 811 7710 951</a>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <a href="https://facebook.com">Facebook</a>
+                    <a href="https://instagram.com">Instagram</a>
+                    <a href="https://linkedin.com">LinkedIn</a>
+                </div>
+            </div>
+        </footer>
+        <!-- JavaScript -->
+        <script src="js/script.js"></script>
+    </body>
+</html>

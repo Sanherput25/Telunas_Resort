@@ -1,0 +1,1 @@
+Simpan gambar .jpg di folder ini. Nama file mengikuti bagian GAMBAR di css/style.css.
